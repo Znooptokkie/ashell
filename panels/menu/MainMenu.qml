@@ -59,15 +59,33 @@ PanelWindow
             startY: (menuArea.height / 2) - (height / 2) + (1 * 150)
         }
 
+        MenuNode
+        {
+            id: node2
+            menuName: "2"
+            // Bepaal startpositie - 250 & 150 zijn willekeurige waardes
+            startX: (menuArea.width / 2) - (width / 2) + (1 * -250)
+            startY: (menuArea.height / 2) - (height / 2) + (1 * -150)
+        }
+
         MenuNodeConnection
         {
             width: menuArea.width
             height: menuArea.height
-            // Gebruik startpositie van nodes + de helft van de node zelf
-            sX: node0.startX + (node0.width / 2)
-            sY: node0.startY + (node0.height / 2)
-            endX: node1.startX + (node1.width / 2)
-            endY: node1.startY + (node1.height / 2)
+            sX: node0.startX + 150
+            sY: node0.startY + 75
+            endX: node1.startX + 37.5
+            endY: node1.startY
+        }
+
+        MenuNodeConnection
+        {
+            width: menuArea.width
+            height: menuArea.height
+            sX: node0.startX
+            sY: node0.startY + 75
+            endX: node2.startX + 112.5
+            endY: node2.startY + 150
         }
     }
 }

@@ -4,7 +4,7 @@ import QtQuick
 import "themes" as Themes
 
 QtObject {
-    readonly property QtObject active: Themes.EmberNAsh
+    readonly property QtObject active: Themes.AzureGlow
 
     readonly property color background: active.background
     readonly property color backgroundSecondary: active.backgroundSecondary
