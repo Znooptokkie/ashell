@@ -1,60 +1,36 @@
 import QtQuick
-import QtQuick.Shapes
 
 Item
 {
-    property string menuName: "menu item"
+    id: node
 
-    property var cornerPoints: [
-        { x: 37.5, y: 0 },
-        { x: 112.5, y: 0 },
-        { x: 150, y: 75 },
-        { x: 112.5, y: 150 },
-        { x: 37.5, y: 150 },
-        { x: 0, y: 75 }
-    ]
- 
-    property real startX: 0
-    property real startY: 0
-    
-    property color lineColor: "white"
-    property real lineWidth: 1
+    // Eigen tekening voor deze node, bijvoorbeeld Component { ParentArt {} }.
+    // Leeg (null) = niets tekenen.
+    property Component art: null
 
-    width: 150
-    height: 150
+    // Schaal van de node (1 = 150px)
+    property real hexScale: 1
 
-    x: startX
-    y: startY
+    width: 150 * hexScale
+    height: 150 * hexScale
 
-    Shape
+    // Eigen tekening (alleen als art is ingevuld)
+    Loader
     {
         anchors.fill: parent
-
-        ShapePath
-        {
-            fillColor: "transparent"
-            strokeWidth: lineWidth
-            strokeColor: lineColor
-            strokeStyle: ShapePath.Line
-
-            startX: cornerPoints[0].x
-            startY: cornerPoints[0].y
-
-            PathLine { x: cornerPoints[1].x; y: cornerPoints[1].y }
-            PathLine { x: cornerPoints[2].x; y: cornerPoints[2].y }
-            PathLine { x: cornerPoints[3].x; y: cornerPoints[3].y }
-            PathLine { x: cornerPoints[4].x; y: cornerPoints[4].y }
-            PathLine { x: cornerPoints[5].x; y: cornerPoints[5].y }
-            PathLine { x: cornerPoints[0].x; y: cornerPoints[0].y }
-        }  
+        sourceComponent: node.art
     }
 
-    Text
+    MouseArea
     {
-        
-        anchors.centerIn: parent
-        
-        text: menuName
-        color: "red"
+        id: mouse
+        anchors.fill: parent
+
+        // Slepen: de node blijft binnen zijn ouder (de witte rand)
+        drag.target: node
+        drag.minimumX: 0
+        drag.maximumX: node.parent ? node.parent.width - node.width : 0
+        drag.minimumY: 0
+        drag.maximumY: node.parent ? node.parent.height - node.height : 0
     }
 }

@@ -8,9 +8,9 @@ import "./widgets/system"
 import "./panels/menu"
 
 ShellRoot {
-    Network {}
+    Network {} 
     Cooling {}
-    System {}
+    System {} 
 
     MainMenu {}
 }
